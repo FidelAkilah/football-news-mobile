@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:football_news/menu.dart';
-import 'package:football_news/newslist_form.dart';
+import 'package:football_news/screens/menu.dart';
+import 'package:football_news/screens/newslist_form.dart';
 // TODO: Impor halaman News FormPage jika sudah dibuat (kita akan lakukan ini nanti)
 
 class LeftDrawer extends StatelessWidget {
