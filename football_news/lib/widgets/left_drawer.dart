@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:football_news/screens/menu.dart';
 import 'package:football_news/screens/newslist_form.dart';
-// TODO: Impor halaman News FormPage jika sudah dibuat (kita akan lakukan ini nanti)
+import 'package:football_news/screens/news_entry_list.dart';
 
 class LeftDrawer extends StatelessWidget {
   const LeftDrawer({super.key});
@@ -12,55 +12,65 @@ class LeftDrawer extends StatelessWidget {
       child: ListView(
         children: [
           const DrawerHeader(
-            decoration: BoxDecoration(
-              color: Colors.blue, // [cite: 54]
-            ),
+            decoration: BoxDecoration(color: Colors.blue),
             child: Column(
               children: [
                 Text(
-                  'Football News', // [cite: 58]
-                  textAlign: TextAlign.center, // [cite: 59]
+                  'Football News',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 30, // [cite: 63]
-                    fontWeight: FontWeight.bold, // [cite: 64]
-                    color: Colors.white, // [cite: 65]
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
                   ),
                 ),
-                Padding(padding: EdgeInsets.all(10)), // [cite: 66]
+                Padding(padding: EdgeInsets.all(10)),
                 Text(
-                  "Seluruh berita sepak bola terkini di sini!", // [cite: 67]
-                  textAlign: TextAlign.center, // Sesuai TODO [cite: 68]
+                  "Seluruh berita sepak bola terkini di sini!",
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 15, // Sesuai TODO [cite: 68]
-                    color: Colors.white, // Sesuai TODO [cite: 68]
+                    fontSize: 15,
+                    color: Colors.white,
+                    fontWeight: FontWeight.normal,
                   ),
                 ),
               ],
             ),
           ),
+          // TODO: Bagian routing
           ListTile(
-            leading: const Icon(Icons.home_outlined), // [cite: 30]
-            title: const Text('Home'), // [cite: 31]
+            leading: const Icon(Icons.home_outlined),
+            title: const Text('Home'),
+            // Bagian redirection ke MyHomePage
             onTap: () {
-              // Bagian redirection ke MyHomePage [cite: 32]
-              Navigator.pushReplacement( // [cite: 35]
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => MyHomePage(), // [cite: 38]
-                  ));
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => MyHomePage()),
+              );
             },
           ),
-          // TODO: Bagian routing ke NewsFormPage akan ditambahkan di sini nanti [cite: 21, 48]
           ListTile(
-            leading: const Icon(Icons.post_add), // [cite: 42]
-            title: const Text('Add News'), // [cite: 43]
+            leading: const Icon(Icons.post_add),
+            title: const Text('Add News'),
+            // Bagian redirection ke NewsFormPage
             onTap: () {
-              // Bagian redirection ke NewsFormPage [cite: 44]
-              Navigator.push( // [cite: 48]
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const NewsFormPage(), // [cite: 48]
-                  ));
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => const NewsFormPage()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.add_reaction_rounded),
+            title: const Text('News List'),
+            onTap: () {
+              // Route to news list page
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const NewsEntryListPage(),
+                ),
+              );
             },
           ),
         ],

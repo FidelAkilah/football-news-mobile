@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:football_news/widgets/left_drawer.dart';
-import 'package:football_news/screens/newslist_form.dart';
 import 'package:football_news/widgets/news_card.dart';
 
 class MyHomePage extends StatelessWidget {
   MyHomePage({super.key});
-
-  final String nama = "Fidel Akilah";
-  final String npm = "2406358636";
+  final String nama = "Fidel Akilah"; //nama
+  final String npm = "2406358636"; //npm
   final String kelas = "F";
 
   final List<ItemHomepage> items = [
@@ -15,8 +13,10 @@ class MyHomePage extends StatelessWidget {
     ItemHomepage("Add News", Icons.add),
     ItemHomepage("Logout", Icons.logout),
   ];
+
   @override
   Widget build(BuildContext context) {
+    // Scaffold menyediakan struktur dasar halaman dengan AppBar dan body.
     return Scaffold(
       // AppBar adalah bagian atas halaman yang menampilkan judul.
       appBar: AppBar(
@@ -28,7 +28,7 @@ class MyHomePage extends StatelessWidget {
         // Warna latar belakang AppBar diambil dari skema warna tema aplikasi.
         backgroundColor: Theme.of(context).colorScheme.primary,
       ),
-      drawer: const LeftDrawer(),
+      drawer: LeftDrawer(),
       // Body halaman dengan padding di sekelilingnya.
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -91,6 +91,9 @@ class MyHomePage extends StatelessWidget {
   }
 }
 
+// CLASS ITEMHOMEPAGE DAN ITEMCARD DIHAPUS DARI SINI
+// KARENA SUDAH PINDAH KE news_card.dart
+
 class InfoCard extends StatelessWidget {
   // Kartu informasi yang menampilkan title dan content.
 
@@ -122,11 +125,3 @@ class InfoCard extends StatelessWidget {
     );
   }
 }
-
-class ItemHomepage {
-  final String name;
-  final IconData icon;
-
-  ItemHomepage(this.name, this.icon);
-}
-
